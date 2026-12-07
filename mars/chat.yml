@@ -21,36 +21,6 @@ services:
       start_period: 30s
     networks:
       - proxy_mars_network
-      
-  # mcpo:
-  #   image: ghcr.io/open-webui/mcpo:main
-  #   container_name: mcpo-server
-  #   restart: unless-stopped
-  #   volumes:
-  #     - ${VOLUMES_BASEDIR}/mcps/config.json:/app/config.json
-  #     # - ${VOLUMES_BASEDIR}/mcps:/app
-  #   command: --config /app/config.json
-  #   healthcheck:
-  #     test: ["CMD-SHELL", "curl -fsS http://localhost:8000/openapi.json || exit 1"]
-  #     interval: 30s
-  #     timeout: 10s
-  #     retries: 3
-  #     start_period: 15s
-  #   networks:
-  #     - proxy_mars_network
-
-  # vane:
-  #   image: itzcrazykns1337/vane:latest
-  #   container_name: vane
-  #   restart: unless-stopped
-  #   environment:
-  #     - DATA_DIR=/home/vane
-  #   volumes:
-  #     - ${VOLUMES_BASEDIR}/vane/backend-dbstore:/home/vane/data
-  #     - ${VOLUMES_BASEDIR}/vane/uploads:/home/vane/uploads
-  #     - ${VOLUMES_BASEDIR}/vane/config.toml:/home/vane/config.toml
-  #   networks:
-  #     - proxy_mars_network
 
 networks:
   proxy_mars_network:

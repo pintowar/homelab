@@ -1,4 +1,4 @@
-name: "hermes"
+name: 'hermes'
 
 x-podman:
   in_pod: false
