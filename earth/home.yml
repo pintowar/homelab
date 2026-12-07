@@ -34,7 +34,7 @@ services:
     healthcheck:
       test:
         [
-          "CMD",
+          "CMD-SHELL",
           "curl",
           "-fsS",
           "-o",
