@@ -1,4 +1,4 @@
-name: 'home'
+name: "home"
 
 services:
   homepage:
@@ -32,7 +32,18 @@ services:
       - PGID=${PGID}
     privileged: true
     healthcheck:
-      test: ["CMD", "curl", "--fail", "http://localhost:8123/", "||", "exit", "1"]
+      test:
+        [
+          "CMD",
+          "curl",
+          "-fsS",
+          "-o",
+          "/dev/null",
+          "http://localhost:8123/manifest.json",
+          "||",
+          "exit",
+          "1",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
