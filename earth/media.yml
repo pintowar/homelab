@@ -11,7 +11,7 @@ services:
       - PGID=${PGID}
     volumes:
       - ${VOLUMES_ASSETS}/Videos/radarr/movies:/movies
-      - ${VOLUMES_ASSETS}/Videos/sonarr:/tv
+      - ${VOLUMES_ASSETS}/Videos/sonarr/tv:/tv
       - ${VOLUMES_BASEDIR}/bazarr/appdata/config:/config
     networks:
       - proxy_earth_network
