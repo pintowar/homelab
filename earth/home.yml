@@ -15,6 +15,12 @@ services:
     volumes:
       - ${VOLUMES_BASEDIR}/homepage:/app/config # Make sure your local config directory exists
       - /var/run/docker.sock:/var/run/docker.sock:ro # optional, for docker integrations
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "--tries=1", "-Y", "off", "http://127.0.0.1:3000/api/healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
     networks:
       - proxy_earth_network
 

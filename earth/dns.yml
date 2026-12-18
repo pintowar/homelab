@@ -31,6 +31,12 @@ services:
     volumes:
       - ${VOLUMES_BASEDIR}/pihole/dnsmasq.d:/etc/dnsmasq.d
       - ${VOLUMES_BASEDIR}/pihole/pihole:/etc/pihole
+    healthcheck:
+      test: ["CMD-SHELL", "dig -p $$(pihole-FTL --config dns.port) +short +norecurse +retry=0 @127.0.0.1 pi.hole"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
     ports:
       - "53:53/tcp"
       - "53:53/udp"

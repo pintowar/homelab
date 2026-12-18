@@ -38,7 +38,7 @@ services:
     networks:
       - proxy_earth_network
     healthcheck:
-      test: ["CMD-SHELL", "API_KEY=$$(grep '<ApiKey>' /config/config.xml | cut -d'>' -f2 | cut -d'<' -f1) && curl -fsS -o /dev/null http://127.0.0.1:7878/api/v3/health?apikey=$$API_KEY"]
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:7878/ping"]
       interval: 30s
       timeout: 5s
       retries: 3
@@ -59,7 +59,7 @@ services:
     networks:
       - proxy_earth_network
     healthcheck:
-      test: ["CMD-SHELL", "API_KEY=$$(grep '<ApiKey>' /config/config.xml | cut -d'>' -f2 | cut -d'<' -f1) && curl -fsS -o /dev/null http://127.0.0.1:8989/api/v3/health?apikey=$$API_KEY"]
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8989/ping"]
       interval: 30s
       timeout: 5s
       retries: 3

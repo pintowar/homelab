@@ -22,6 +22,12 @@ services:
     volumes:
       - ${VOLUMES_BASEDIR}/n8n/config:/home/node/.n8n:Z
       - ${VOLUMES_BASEDIR}/n8n/files:/files:Z
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:5678/healthz', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
     networks:
       - proxy_mars_network
 

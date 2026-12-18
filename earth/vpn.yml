@@ -31,7 +31,7 @@ services:
     networks:
       - proxy_earth_network
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9999/"]
+      test: ["CMD", "/gluetun-entrypoint", "healthcheck"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -54,6 +54,12 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "--tries=1", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
     networks:
       - proxy_earth_network
 
@@ -76,7 +82,7 @@ services:
         condition: service_healthy
         restart: true
     healthcheck:
-      test: ["CMD", "curl", "-fsSI", "http://127.0.0.1:8080/api/v2/app/webapiVersion"]
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8080/api/v2/app/webapiVersion"]
       interval: 30s
       timeout: 5s
       retries: 3
@@ -98,7 +104,7 @@ services:
         condition: service_healthy
         restart: true
     healthcheck:
-      test: ["CMD-SHELL", "API_KEY=$$(grep '<ApiKey>' /config/config.xml | cut -d'>' -f2 | cut -d'<' -f1) && curl -fsS -o /dev/null http://127.0.0.1:9696/api/v1/health?apikey=$$API_KEY"]
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:9696/ping"]
       interval: 30s
       timeout: 5s
       retries: 3
@@ -117,6 +123,8 @@ services:
         restart: true
     volumes:
       - trawl_data:/data
+    # TODO healthcheck: no image-provided check; confirm the HTTP port (8191?) and
+    # whether the image ships curl/wget, then add a `web` profile check.
 
 volumes:
   trawl_data:

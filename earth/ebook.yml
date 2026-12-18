@@ -12,6 +12,12 @@ services:
     volumes:
       - ${VOLUMES_BASEDIR}/kavita/config:/config
       - ${VOLUMES_ASSETS}/Books:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:5000/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
     networks:
       - proxy_earth_network
 

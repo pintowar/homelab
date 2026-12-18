@@ -67,6 +67,12 @@ services:
       - "0.0.0.0"
       - "--port"
       - "9931"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:9931/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     networks:
       - hub_internal
 
