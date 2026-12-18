@@ -16,9 +16,9 @@ services:
     networks:
       - proxy_earth_network
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://localhost:6767/api/system/ping || exit 1"]
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:6767/api/system/ping"]
       interval: 30s
-      timeout: 10s
+      timeout: 5s
       retries: 3
       start_period: 30s
 
@@ -38,9 +38,9 @@ services:
     networks:
       - proxy_earth_network
     healthcheck:
-      test: ["CMD-SHELL", "API_KEY=$$(grep '<ApiKey>' /config/config.xml | cut -d'>' -f2 | cut -d'<' -f1) && curl -fsS http://localhost:7878/api/v3/health?apikey=$$API_KEY || exit 1"]
+      test: ["CMD-SHELL", "API_KEY=$$(grep '<ApiKey>' /config/config.xml | cut -d'>' -f2 | cut -d'<' -f1) && curl -fsS -o /dev/null http://127.0.0.1:7878/api/v3/health?apikey=$$API_KEY"]
       interval: 30s
-      timeout: 10s
+      timeout: 5s
       retries: 3
       start_period: 30s
 
@@ -59,9 +59,9 @@ services:
     networks:
       - proxy_earth_network
     healthcheck:
-      test: ["CMD-SHELL", "API_KEY=$$(grep '<ApiKey>' /config/config.xml | cut -d'>' -f2 | cut -d'<' -f1) && curl -fsS http://localhost:8989/api/v3/health?apikey=$$API_KEY || exit 1"]
+      test: ["CMD-SHELL", "API_KEY=$$(grep '<ApiKey>' /config/config.xml | cut -d'>' -f2 | cut -d'<' -f1) && curl -fsS -o /dev/null http://127.0.0.1:8989/api/v3/health?apikey=$$API_KEY"]
       interval: 30s
-      timeout: 10s
+      timeout: 5s
       retries: 3
       start_period: 30s
 
@@ -83,9 +83,9 @@ services:
     networks:
       - proxy_earth_network
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://localhost:8096/health || exit 1"]
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8096/health"]
       interval: 30s
-      timeout: 10s
+      timeout: 5s
       retries: 3
       start_period: 30s
 
@@ -101,11 +101,11 @@ services:
     networks:
       - proxy_earth_network
     healthcheck:
-      test: wget --no-verbose --tries=1 --spider http://localhost:5055/api/v1/settings/public || exit 1
-      start_period: 20s
-      timeout: 3s
-      interval: 15s
+      test: ["CMD", "wget", "-q", "--spider", "--tries=1", "http://127.0.0.1:5055/api/v1/settings/public"]
+      interval: 30s
+      timeout: 5s
       retries: 3
+      start_period: 30s
 
 networks:
   proxy_earth_network:

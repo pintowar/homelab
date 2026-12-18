@@ -12,10 +12,11 @@ services:
     networks:
       - proxy_earth_network
     healthcheck:
-      test: ['CMD', '/beszel', 'health', '--url', 'http://localhost:8090']
+      test: ["CMD", "/beszel", "health", "--url", "http://127.0.0.1:8090"]
       interval: 120s
-      start_period: 10s
       timeout: 5s
+      retries: 3
+      start_period: 10s
 
   beszel-agent:
     image: docker.io/henrygd/beszel-agent-intel:latest
@@ -35,8 +36,11 @@ services:
       TOKEN: ${TOKEN}
       KEY: ${KEY}
     healthcheck:
-      test: ['CMD', '/agent', 'health']
+      test: ["CMD", "/agent", "health"]
       interval: 120s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
 volumes:
   beszel_data:

@@ -39,7 +39,7 @@ services:
       - HERMES_DASHBOARD_BASIC_AUTH_SECRET=${HERMES_DASHBOARD_SECRET}
       # ------------------------------------------
     healthcheck:
-      test: ["CMD-SHELL", "hermes status > /dev/null 2>&1 || exit 1"]
+      test: ["CMD-SHELL", "hermes status > /dev/null 2>&1"]
       interval: 60s
       timeout: 20s
       retries: 3
@@ -74,11 +74,11 @@ services:
       hermes-agent:
         condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:8787/health || exit 1"]
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8787/health"]
       interval: 30s
-      timeout: 10s
+      timeout: 5s
       retries: 3
-      start_period: 20s
+      start_period: 30s
     networks:
       - proxy_mars_network
 
@@ -102,11 +102,11 @@ services:
     networks:
       - proxy_mars_network
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://127.0.0.1:9377/health || exit 1"]
-      interval: 15s
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:9377/health"]
+      interval: 30s
       timeout: 5s
       retries: 3
-      start_period: 20s
+      start_period: 30s
 
 volumes:
   hermes-agent-src:

@@ -15,8 +15,11 @@ services:
       TOKEN: ${TOKEN}
       KEY: ${KEY}
     healthcheck:
-      test: ['CMD', '/agent', 'health']
+      test: ["CMD", "/agent", "health"]
       interval: 120s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
 volumes:
   beszel_agent_data:

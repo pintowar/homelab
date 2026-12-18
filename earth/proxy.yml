@@ -15,9 +15,10 @@ services:
       - ${VOLUMES_BASEDIR}/letsencrypt:/etc/letsencrypt
     healthcheck:
       test: ["CMD", "/usr/bin/check-health"]
-      interval: 10s
-      timeout: 3s
+      interval: 30s
+      timeout: 5s
       retries: 3
+      start_period: 30s
     networks:
       - earth_network
 

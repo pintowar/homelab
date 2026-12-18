@@ -8,11 +8,12 @@ services:
     volumes:
       - ${VOLUMES_BASEDIR}/unbound/unbound.conf:/opt/unbound/etc/unbound/unbound.conf
     healthcheck:
-      # Uses drill to query localhost on port 53 for google.com
-      test: ["CMD-SHELL", "drill @127.0.0.1 -p 5335 google.com || exit 1"]
+      # Uses drill to query localhost on port 5335 for google.com
+      test: ["CMD", "drill", "@127.0.0.1", "-p", "5335", "google.com"]
       interval: 30s
-      timeout: 10s
+      timeout: 5s
       retries: 3
+      start_period: 30s
     networks:
       - proxy_earth_network
 

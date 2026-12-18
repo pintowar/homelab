@@ -29,11 +29,11 @@ services:
       - SETUID
       - DAC_OVERRIDE
     healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:8080/healthz"]
+      test: ["CMD", "wget", "-q", "--spider", "--tries=1", "http://127.0.0.1:8080/healthz"]
       interval: 30s
-      timeout: 10s
+      timeout: 5s
       retries: 3
-      start_period: 15s
+      start_period: 30s
 
   searxng-valkey:
     image: docker.io/valkey/valkey:9-alpine
@@ -46,9 +46,10 @@ services:
       - searxng_internal
     healthcheck:
       test: ["CMD-SHELL", "valkey-cli ping | grep PONG"]
-      interval: 5s
+      interval: 10s
       timeout: 5s
-      retries: 3
+      retries: 5
+      start_period: 10s
 
   # tor-proxy:
   #   image: dperson/torproxy
