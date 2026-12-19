@@ -13,7 +13,7 @@
         Referrer-Policy "strict-origin-when-cross-origin"
         # Disable FLoC tracking
         Permissions-Policy interest-cohort=()
-        
+
         # Optional: Hide Caddy's server signature header
         -Server
     }
@@ -30,18 +30,18 @@
 # =====================================================================
 
 http://hermes.{$DOMAIN} {
+    import proxy_to hermes-agent:8642
+}
+
+http://hermes-ui.{$DOMAIN} {
     import proxy_to hermes-webui:8787
 }
 
-http://hermes-dashboard.{$DOMAIN} {   
-    import proxy_to hermes-agent:9119
-}
-
-http://searxng.{$DOMAIN} {   
+http://searxng.{$DOMAIN} {
     import proxy_to searxng:8080
 }
 
-http://open-webui.{$DOMAIN} {   
+http://open-webui.{$DOMAIN} {
     import proxy_to open-webui:8080
 }
 

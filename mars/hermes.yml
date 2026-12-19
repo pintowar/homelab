@@ -16,7 +16,6 @@ services:
     #   - "9119:9119" # Telemetry Dashboard TUI (restricted to localhost)
     volumes:
       - ${VOLUMES_BASEDIR}/hermes/home:/home/hermes/.hermes
-      - hermes-agent-src:/opt/hermes
       - hermes-agent-data:/opt/data
     environment:
       # Maps files created inside the container to your local user UID/GID
@@ -24,20 +23,9 @@ services:
       - HERMES_GID=10000
 
       - HERMES_HOME=/home/hermes/.hermes
-      - HERMES_DASHBOARD=1
-      - HERMES_DASHBOARD_TUI=1
-      - HERMES_DASHBOARD_HOST=0.0.0.0
-      - HERMES_DASHBOARD_PORT=9119
-
-      # --- REQUIRED SECURITY GATE CREDENTIALS ---
-      # Define a username and password to satisfy the 0.0.0.0 bind gate
-      - HERMES_DASHBOARD_BASIC_AUTH_USERNAME=${HERMES_DASHBOARD_USERNAME}
-      - HERMES_DASHBOARD_BASIC_AUTH_PASSWORD=${HERMES_DASHBOARD_PASSWORD}
-
-      # Generates a stable session signing secret so you do not get logged out on restarts.
-      # Ideally, generate a unique key using `openssl rand -hex 32`
-      - HERMES_DASHBOARD_BASIC_AUTH_SECRET=${HERMES_DASHBOARD_SECRET}
-      # ------------------------------------------
+      - API_SERVER_ENABLED=true
+      - API_SERVER_HOST=0.0.0.0
+      - API_SERVER_KEY=${API_SERVER_KEY}
     healthcheck:
       test: ["CMD", "hermes", "status"]
       interval: 60s
@@ -56,9 +44,14 @@ services:
     # ports:
     #   - "8787:8787" # Gateway API (restricted to localhost for security)
     volumes:
+      # Same Hermes home as the agent container — shares config, sessions,
+      # state.
       - ${VOLUMES_BASEDIR}/hermes/home:/home/hermeswebui/.hermes
-      - hermes-agent-src:/home/hermeswebui/.hermes/hermes-agent:ro
       - ${VOLUMES_BASEDIR}/hermes/workspace:/workspace # Mounts the local host directory for easy file access
+      # Agent source for the WebUI (read-only; refreshed by the sync service
+      # above). This is docker_init's first discovery path — without it the
+      # WebUI fails with "AIAgent not available".
+      - hermes-agent-src:/home/hermeswebui/.hermes/hermes-agent:ro
     environment:
       - WANTED_UID=10000
       - WANTED_GID=10000
@@ -67,9 +60,16 @@ services:
       - HERMES_WEBUI_PORT=8787
       - HERMES_WEBUI_STATE_DIR=/home/hermeswebui/.hermes/webui
 
-      # - HERMES_WEBUI_SKIP_AGENT_INSTALL=1
-      # If you expose the WebUI outside of localhost, uncomment and set a password:
-      # - HERMES_WEBUI_PASSWORD=change-me-to-a-strong-password
+      # Pin agent discovery to the mounted source above; takes precedence over
+      # home-directory heuristics (which can misresolve under podman userns).
+      - HERMES_WEBUI_AGENT_DIR=/home/hermeswebui/.hermes/hermes-agent
+
+      # Reach the gateway API over the compose network instead of inspecting
+      # local state files (avoids stale gateway_state.json and an unreliable
+      # Tasks/gateway pill).
+      - HERMES_API_URL=http://hermes-agent:8642
+      # Must match the agent's API_SERVER_KEY so health probes authenticate.
+      - HERMES_WEBUI_GATEWAY_API_KEY=${API_SERVER_KEY}
     depends_on:
       hermes-agent:
         condition: service_healthy
@@ -109,8 +109,10 @@ services:
       start_period: 30s
 
 volumes:
-  hermes-agent-src:
   hermes-agent-data:
+  # Never mount it into the agent container itself —
+  # /opt/hermes must stay the image's immutable tree.
+  hermes-agent-src:
   camofox_data:
 
 networks:
