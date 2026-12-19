@@ -30,7 +30,7 @@
 # =====================================================================
 
 http://hermes.{$DOMAIN} {
-    import proxy_to hermes-agent:8642
+    import proxy_to hermes-agent:9120
 }
 
 http://hermes-ui.{$DOMAIN} {
