@@ -123,8 +123,12 @@ services:
         restart: true
     volumes:
       - trawl_data:/data
-    # TODO healthcheck: no image-provided check; confirm the HTTP port (8191?) and
-    # whether the image ships curl/wget, then add a `web` profile check.
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8191/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
 
 volumes:
   trawl_data:

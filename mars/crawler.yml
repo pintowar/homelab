@@ -22,9 +22,12 @@ services:
     depends_on:
       lightpanda:
         condition: service_healthy
-    # TODO healthcheck: no image-provided check; confirm the server port (3000),
-    # a health endpoint and whether the image ships curl/wget (it may be
-    # distroless), then add a `web` profile check.
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/3000; printf 'GET /health HTTP/1.0\\r\\n\\r\\n' >&3; head -n1 <&3 | grep -q ' 200'"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
     # --- Hardening & Security Sandbox (Recommended for Production) ---
     read_only: true               # Keeps container filesystem immutable
     tmpfs:
@@ -51,7 +54,7 @@ services:
       - LIGHTPANDA_DISABLE_TELEMETRY=true # Disables third-party usage data collection
     mem_limit: 1g
     healthcheck:
-      test: ["CMD-SHELL", "timeout 3 bash -c '</dev/tcp/127.0.0.1/9222'"]
+      test: ["CMD", "timeout", "3", "bash", "-c", "</dev/tcp/127.0.0.1/9222"]
       interval: 10s
       timeout: 5s
       retries: 5
