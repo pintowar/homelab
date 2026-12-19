@@ -36,7 +36,7 @@ services:
       - romm_internal
 
   romm-db:
-    image: mariadb:latest # if you experience issues, try: linuxserver/mariadb:latest
+    image: mariadb:11.4 # if you experience issues, try: lscr.io/linuxserver/mariadb:latest
     container_name: romm-db
     restart: unless-stopped
     environment:

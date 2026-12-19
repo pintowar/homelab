@@ -71,7 +71,7 @@ services:
       - immich_internal
 
   immich-redis:
-    image: docker.io/valkey/valkey:9
+    image: docker.io/valkey/valkey:9-alpine
     container_name: immich_redis
     restart: unless-stopped
     user: ${PUID}:${PGID}
@@ -82,7 +82,7 @@ services:
     volumes:
       - ${VOLUMES_BASEDIR}/immich/redis:/data
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD", "valkey-cli", "ping"]
       interval: 10s
       timeout: 5s
       retries: 5
