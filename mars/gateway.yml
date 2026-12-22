@@ -6,7 +6,7 @@ services:
     container_name: omniroute
     restart: unless-stopped
     volumes:
-      - omniroute-data:/app/data
+      - ${VOLUMES_BASEDIR}/omniroute/data:/app/data
     environment:
       - NODE_ENV=production
       - PORT=20128
@@ -42,8 +42,6 @@ services:
       - omniroute_internal
 
 volumes:
-  omniroute-data:
-    name: omniroute-prod-data
   redis-data:
     name: redis-prod-data
 
