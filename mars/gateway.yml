@@ -13,6 +13,7 @@ services:
       - NODE_ENV=production
       - PORT=20128
       - REDIS_URL=redis://redis:6379 # Conecta ao contêiner do Redis abaixo
+      - INITIAL_PASSWORD=${INITIAL_PASSWORD}
       - FIRECRAWL_BASE_URL=${FIRECRAWL_BASE_URL}
     depends_on:
       redis:
