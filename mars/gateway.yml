@@ -5,6 +5,8 @@ services:
     image: docker.io/diegosouzapw/omniroute:latest
     container_name: omniroute
     restart: unless-stopped
+    user: "0:0"
+    userns_mode: "keep-id:uid=10000,gid=10000"
     volumes:
       - ${VOLUMES_BASEDIR}/omniroute/data:/app/data
     environment:
