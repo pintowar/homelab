@@ -19,6 +19,7 @@ services:
     volumes:
       # Do not edit the next line. If you want to change the media storage location on your system, edit the value of UPLOAD_LOCATION in the .env file
       - ${VOLUMES_ASSETS}/Immich:/data
+      - ${VOLUMES_BASEDIR}/immich/cache:/cache
       - /etc/localtime:/etc/localtime:ro
     environment:
       REDIS_HOSTNAME: immich-redis
@@ -91,7 +92,7 @@ services:
       - immich_internal
 
   immich-database:
-    image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
     container_name: immich_postgres
     restart: unless-stopped
     user: ${PUID}:${PGID}
