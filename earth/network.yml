@@ -1,0 +1,79 @@
+name: 'network'
+
+services:
+  scanopy-daemon:
+    image: ghcr.io/scanopy/scanopy/daemon:latest
+    container_name: scanopy-daemon
+    network_mode: host
+    privileged: true
+    restart: unless-stopped
+    environment:
+      SCANOPY_LOG_LEVEL: ${SCANOPY_LOG_LEVEL:-info}
+      SCANOPY_SERVER_URL: http://172.31.0.10:${SCANOPY_PORT:-60072}
+    volumes:
+      - ${VOLUMES_BASEDIR}/scanopy/daemon:/root/.config/scanopy/daemon
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:60073/api/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  scanopy-postgres:
+    image: docker.io/postgres:17-alpine
+    container_name: scanopy-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: scanopy
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ${VOLUMES_BASEDIR}/scanopy/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d scanopy"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - scanopy_internal
+
+  scanopy-server:
+    image: ghcr.io/scanopy/scanopy/server:latest
+    container_name: scanopy-server
+    restart: unless-stopped
+    # ports:
+    #   - "127.0.0.1:${SCANOPY_PORT:-60072}:60072"
+    environment:
+      SCANOPY_LOG_LEVEL: ${SCANOPY_LOG_LEVEL:-info}
+      SCANOPY_DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@scanopy-postgres:5432/scanopy
+      SCANOPY_WEB_EXTERNAL_PATH: /app/static
+      SCANOPY_PUBLIC_URL: ${SCANOPY_PUBLIC_URL}
+      SCANOPY_USE_SECURE_SESSION_COOKIES: ${SCANOPY_USE_SECURE_SESSION_COOKIES}
+      SCANOPY_INTEGRATED_DAEMON_URL: http://172.31.0.1:60073
+    volumes:
+      - ${VOLUMES_BASEDIR:-/media/apps}/scanopy/server:/data
+      - ${VOLUMES_BASEDIR:-/media/apps}/scanopy/daemon-bundle:/app/daemon-bundle:ro
+    depends_on:
+      scanopy-postgres:
+        condition: service_healthy
+      scanopy-daemon:
+        condition: service_started
+    networks:
+      scanopy_internal:
+        ipv4_address: 172.31.0.10
+      proxy_earth_network:
+        aliases:
+          - scanopy
+
+networks:
+  scanopy_internal:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.31.0.0/24
+          gateway: 172.31.0.1
+
+  proxy_earth_network:
+    external: true
