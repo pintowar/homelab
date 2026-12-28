@@ -17,8 +17,8 @@ services:
       - ${VOLUMES_BASEDIR}/scanopy/daemon:/root/.config/scanopy/daemon
       - /run/user/${PUID}/podman/podman.sock:/var/run/docker.sock:ro
     healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:60073/api/health || exit 1"]
-      interval: 30s
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:60073/api/health"]
+      interval: 120s
       timeout: 5s
-      retries: 5
-      start_period: 30s
+      retries: 3
+      start_period: 10s
