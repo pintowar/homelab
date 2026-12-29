@@ -52,7 +52,7 @@ services:
       - CAMOFOX_API_KEY=${CAMOFOX_API_KEY}
     volumes:
       # Persistent storage for browser profiles & sessions
-      - camofox_data:/home/node/.camofox
+      - camofox-data:/home/node/.camofox
     networks:
       - proxy_mars_network
     healthcheck:
@@ -64,7 +64,7 @@ services:
 
 volumes:
   hermes-agent-data:
-  camofox_data:
+  camofox-data:
 
 networks:
   proxy_mars_network:
