@@ -12,11 +12,11 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=20128
-      - REDIS_URL=redis://redis:6379 # Conecta ao contêiner do Redis abaixo
+      - REDIS_URL=redis://omniroute-redis:6379 # Conecta ao contêiner do Redis abaixo
       - INITIAL_PASSWORD=${INITIAL_PASSWORD}
       - FIRECRAWL_BASE_URL=${FIRECRAWL_BASE_URL}
     depends_on:
-      redis:
+      omniroute-redis:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "node", "healthcheck.mjs"]
@@ -28,7 +28,7 @@ services:
       - proxy_mars_network
       - omniroute_internal
 
-  redis:
+  omniroute-redis:
     image: docker.io/valkey/valkey:9-alpine
     container_name: omniroute-redis
     restart: unless-stopped

@@ -45,7 +45,7 @@ services:
 
   lightpanda:
     image: docker.io/lightpanda/browser:latest
-    container_name: lightpanda-browser
+    container_name: lightpanda
     # CRITICAL: This restart policy is load-bearing. LightPanda can crash/OOM 
     # on heavy/adversarial pages. If it fails, auto-restart prevents 
     # fastCRW from falling back to plain HTTP permanently.
