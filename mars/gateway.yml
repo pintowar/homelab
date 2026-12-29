@@ -13,8 +13,8 @@ services:
       NODE_ENV: "production"
       PORT: "20128"
       REDIS_URL: "redis://omniroute-redis:6379" # Conecta ao contêiner do Redis abaixo
-      INITIAL_PASSWORD: "${INITIAL_PASSWORD}"
-      FIRECRAWL_BASE_URL: "${FIRECRAWL_BASE_URL}"
+      INITIAL_PASSWORD: "${OMNIROUTE_INITIAL_PASSWORD:?Set OMNIROUTE_INITIAL_PASSWORD in .env}"
+      FIRECRAWL_BASE_URL: "${FIRECRAWL_BASE_URL:-}"
     depends_on:
       omniroute-redis:
         condition: service_healthy

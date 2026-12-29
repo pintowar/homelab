@@ -9,10 +9,10 @@ services:
       TZ: "${TIMEZONE}"
       PUID: "${PUID}"
       PGID: "${PGID}"
-      ADMIN_TOKEN: "${VAULTWARDEN_TOKEN}"
+      ADMIN_TOKEN: "${VAULTWARDEN_TOKEN:?Set VAULTWARDEN_TOKEN in .env}"
       WEBSOCKET_ENABLED: "true" # Enable WebSocket for live sync
       SIGNUPS_ALLOWED: "false" # Change to false after you create your account
-      DOMAIN: "${VAULTWARDEN_DOMAIN}"
+      DOMAIN: "${VAULTWARDEN_DOMAIN:?Set VAULTWARDEN_DOMAIN in .env}"
     volumes:
       - ${VOLUMES_BASEDIR}/vaultwarden:/data/
     healthcheck:

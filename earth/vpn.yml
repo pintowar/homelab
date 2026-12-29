@@ -15,9 +15,9 @@ services:
     environment:
       VPN_SERVICE_PROVIDER: "nordvpn"
       VPN_TYPE: "wireguard"
-      WIREGUARD_PRIVATE_KEY: "${WIREGUARD_PK}" # <--- Paste key from Step 1
-      WIREGUARD_ADDRESSES: "${WIREGUARD_ADDRESSES}" # <--- Required for NordVPN
-      SERVER_COUNTRIES: "${TUN_COUNTRIES}" # Optional: Pick your country
+      WIREGUARD_PRIVATE_KEY: "${WIREGUARD_PK:?Set WIREGUARD_PK in .env}" # <--- Paste key from Step 1
+      WIREGUARD_ADDRESSES: "${WIREGUARD_ADDRESSES:?Set WIREGUARD_ADDRESSES in .env}" # <--- Required for NordVPN
+      SERVER_COUNTRIES: "${TUN_COUNTRIES:?Set TUN_COUNTRIES in .env}" # Optional: Pick your country
       TZ: "${TIMEZONE}"
       WIREGUARD_MTU: "1360"
       DNS_SERVER: "on"

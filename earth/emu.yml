@@ -10,10 +10,10 @@ services:
       DB_HOST: "romm-db"
       DB_NAME: "romm" # Should match MYSQL_DATABASE in mariadb
       DB_USER: "romm-user" # Should match MYSQL_USER in mariadb
-      DB_PASSWD: "${ROMM_DB_PASSWD}" # Should match MYSQL_PASSWORD in mariadb
-      ROMM_AUTH_SECRET_KEY: "${ROMM_SECRET_KEY}" # Generate a key with `openssl rand -hex 32`
-      IGDB_CLIENT_ID: "${IGDB_CLIENT_ID}" # Generate an ID and SECRET in IGDB
-      IGDB_CLIENT_SECRET: "${IGDB_CLIENT_SECRET}" # https://api-docs.igdb.com/#account-creation
+      DB_PASSWD: "${ROMM_DB_PASSWD:?Set ROMM_DB_PASSWD in .env}" # Should match MYSQL_PASSWORD in mariadb
+      ROMM_AUTH_SECRET_KEY: "${ROMM_SECRET_KEY:?Set ROMM_SECRET_KEY in .env}" # Generate a key with `openssl rand -hex 32`
+      IGDB_CLIENT_ID: "${IGDB_CLIENT_ID:?Set IGDB_CLIENT_ID in .env}" # Generate an ID and SECRET in IGDB
+      IGDB_CLIENT_SECRET: "${IGDB_CLIENT_SECRET:?Set IGDB_CLIENT_SECRET in .env}" # https://api-docs.igdb.com/#account-creation
       MOBYGAMES_API_KEY: "" # https://www.mobygames.com/info/api/
       STEAMGRIDDB_API_KEY: "" # https://github.com/rommapp/romm/wiki/Generate-API-Keys#steamgriddb
     volumes:
@@ -41,10 +41,10 @@ services:
     container_name: romm-db
     restart: unless-stopped
     environment:
-      MARIADB_ROOT_PASSWORD: "${ROMM_ROOT_PASSWD}" # Use a unique, secure password
+      MARIADB_ROOT_PASSWORD: "${ROMM_ROOT_PASSWD:?Set ROMM_ROOT_PASSWD in .env}" # Use a unique, secure password
       MARIADB_DATABASE: "romm"
       MARIADB_USER: "romm-user"
-      MARIADB_PASSWORD: "${ROMM_DB_PASSWD}"
+      MARIADB_PASSWORD: "${ROMM_DB_PASSWD:?Set ROMM_DB_PASSWD in .env}"
     volumes:
       - ${VOLUMES_BASEDIR}/romm/db:/var/lib/mysql
     healthcheck:

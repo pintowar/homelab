@@ -9,7 +9,7 @@ services:
       PUID: "${PUID}"
       PGID: "${PGID}"
       WEBUI_AUTH: "False"
-      WEBUI_SECRET_KEY: "${WEBUI_SECRET_KEY}"
+      WEBUI_SECRET_KEY: "${WEBUI_SECRET_KEY:?Set WEBUI_SECRET_KEY in .env}"
     volumes:
       - ${VOLUMES_BASEDIR}/open_webui/data:/app/backend/data
       - ${VOLUMES_BASEDIR}/open_webui/cache:/root/.cache

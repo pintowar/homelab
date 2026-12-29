@@ -25,7 +25,7 @@ services:
       - unbound
     environment:
       DNSMASQ_USER: "pihole"
-      WEBPASSWORD: "${PIHOLE_PASSWD}"
+      WEBPASSWORD: "${PIHOLE_PASSWD:?Set PIHOLE_PASSWD in .env}"
       TZ: "${TIMEZONE}"
       PIHOLE_DNS_: "unbound#5335"
     volumes:

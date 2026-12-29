@@ -9,16 +9,16 @@ services:
       - ${VOLUMES_BASEDIR}/mcphub/config/mcp_settings.json:/app/mcp_settings.json
       - ${VOLUMES_BASEDIR}/mcphub/mcp_config:/config
     environment:
-      ADMIN_PASSWORD: "${ADMIN_PASSWORD}"
+      ADMIN_PASSWORD: "${MCPHUB_ADMIN_PASSWORD:?Set MCPHUB_ADMIN_PASSWORD in .env}"
       PORT: "3000"
       INIT_TIMEOUT: "300000"
       SMART_ROUTING_ENABLED: "true"
-      SMART_ROUTING_EMBEDDING_PROVIDER: "${EMBEDDING_PROVIDER}"
-      OPENAI_API_BASE_URL: "${OPENAI_API_BASE_URL}"
-      OPENAI_API_KEY: "${OPENAI_API_KEY}"
-      EMBEDDING_MODEL: "${EMBEDDING_MODEL}"
+      SMART_ROUTING_EMBEDDING_PROVIDER: "${EMBEDDING_PROVIDER:-}"
+      OPENAI_API_BASE_URL: "${OPENAI_API_BASE_URL:-}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      EMBEDDING_MODEL: "${EMBEDDING_MODEL:-}"
       EMBEDDING_MAX_TOKENS: "256"
-      DB_URL: "postgresql://mcphub:mcphub_password@pgvector:5432/mcphub"
+      DB_URL: "postgresql://mcphub:${MCPHUB_DB_PASSWORD:?Set MCPHUB_DB_PASSWORD in .env}@pgvector:5432/mcphub"
     depends_on:
       pgvector:
         condition: service_healthy
@@ -40,7 +40,7 @@ services:
     environment:
       POSTGRES_DB: "mcphub"
       POSTGRES_USER: "mcphub"
-      POSTGRES_PASSWORD: "mcphub_password"
+      POSTGRES_PASSWORD: "${MCPHUB_DB_PASSWORD:?Set MCPHUB_DB_PASSWORD in .env}"
     volumes:
       - ${VOLUMES_BASEDIR}/mcphub/data:/var/lib/postgresql/data
     shm_size: 128mb

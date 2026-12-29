@@ -9,9 +9,9 @@ services:
     restart: unless-stopped
     environment:
       SCANOPY_LOG_LEVEL: "${SCANOPY_LOG_LEVEL:-info}"
-      SCANOPY_SERVER_URL: "${SCANOPY_SERVER_URL}"
-      SCANOPY_DAEMON_API_KEY: "${SCANOPY_DAEMON_API_KEY}"
-      SCANOPY_NAME: "${SCANOPY_NAME}"
+      SCANOPY_SERVER_URL: "${SCANOPY_SERVER_URL:?Set SCANOPY_SERVER_URL in .env}"
+      SCANOPY_DAEMON_API_KEY: "${SCANOPY_DAEMON_API_KEY:?Set SCANOPY_DAEMON_API_KEY in .env}"
+      SCANOPY_NAME: "${SCANOPY_NAME:-scanopy-daemon}"
       CONTAINER_HOST: "unix:///var/run/docker.sock"
     volumes:
       - ${VOLUMES_BASEDIR}/scanopy/daemon:/root/.config/scanopy/daemon

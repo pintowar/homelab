@@ -27,7 +27,7 @@ services:
     environment:
       POSTGRES_DB: "scanopy"
       POSTGRES_USER: "postgres"
-      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+      POSTGRES_PASSWORD: "${SCANOPY_POSTGRES_PASSWORD:?Set SCANOPY_POSTGRES_PASSWORD in .env}"
     volumes:
       - ${VOLUMES_BASEDIR}/scanopy/postgres:/var/lib/postgresql/data
     healthcheck:
@@ -47,10 +47,10 @@ services:
     #   - "127.0.0.1:${SCANOPY_PORT:-60072}:60072"
     environment:
       SCANOPY_LOG_LEVEL: "${SCANOPY_LOG_LEVEL:-info}"
-      SCANOPY_DATABASE_URL: "postgresql://postgres:${POSTGRES_PASSWORD}@scanopy-postgres:5432/scanopy"
+      SCANOPY_DATABASE_URL: "postgresql://postgres:${SCANOPY_POSTGRES_PASSWORD:?Set SCANOPY_POSTGRES_PASSWORD in .env}@scanopy-postgres:5432/scanopy"
       SCANOPY_WEB_EXTERNAL_PATH: "/app/static"
-      SCANOPY_PUBLIC_URL: "${SCANOPY_PUBLIC_URL}"
-      SCANOPY_USE_SECURE_SESSION_COOKIES: "${SCANOPY_USE_SECURE_SESSION_COOKIES}"
+      SCANOPY_PUBLIC_URL: "${SCANOPY_PUBLIC_URL:-}"
+      SCANOPY_USE_SECURE_SESSION_COOKIES: "${SCANOPY_USE_SECURE_SESSION_COOKIES:-false}"
       SCANOPY_INTEGRATED_DAEMON_URL: "http://172.31.0.1:60073"
     volumes:
       - ${VOLUMES_BASEDIR:-/media/apps}/scanopy/server:/data
