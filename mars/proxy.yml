@@ -13,19 +13,19 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile
       - caddy_data:/data
       - caddy_config:/config
-    env_file:
-      - .env
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "--tries=1", "http://127.0.0.1:2019/metrics"]
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 30s
+    networks:
+      - proxy_mars_network
 
 volumes:
   caddy_data:
   caddy_config:
 
 networks:
-  mars_network:
-    driver: bridge
+  proxy_mars_network:
+    external: true

@@ -20,7 +20,7 @@ services:
       retries: 3
       start_period: 30s
     networks:
-      - earth_network
+      - proxy_earth_network
 
   dockhand:
     image: docker.io/fnsys/dockhand:latest
@@ -39,8 +39,8 @@ services:
       retries: 3
       start_period: 30s
     networks:
-      - earth_network
+      - proxy_earth_network
 
 networks:
-  earth_network:
-    driver: bridge
+  proxy_earth_network:
+    external: true
