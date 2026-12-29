@@ -25,5 +25,3 @@ services:
 networks:
   proxy_mars_network:
     external: true
-  searxng_internal:
-    internal: true

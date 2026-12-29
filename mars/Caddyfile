@@ -33,10 +33,6 @@ http://hermes.{$DOMAIN} {
     import proxy_to hermes-agent:9120
 }
 
-http://hermes-ui.{$DOMAIN} {
-    import proxy_to hermes-webui:8787
-}
-
 http://searxng.{$DOMAIN} {
     import proxy_to searxng:8080
 }
