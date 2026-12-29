@@ -22,6 +22,7 @@ services:
       - ${VOLUMES_BASEDIR}/romm/config:/romm/config # Path where config.yml is stored
       - ${VOLUMES_ASSETS}/Emu/library:/romm/library # Your game library
       - ${VOLUMES_ASSETS}/Emu/assets:/romm/assets # Uploaded saves, states, etc.
+      - romm-data:/romm
     depends_on:
       romm-db:
         condition: service_healthy
@@ -54,6 +55,9 @@ services:
       start_period: 30s
     networks:
       - romm_internal
+
+volumes:
+  romm-data:
 
 networks:
   proxy_earth_network:
