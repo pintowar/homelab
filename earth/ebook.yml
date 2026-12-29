@@ -6,9 +6,9 @@ services:
     container_name: kavita
     restart: unless-stopped
     environment:
-      - TZ=${TIMEZONE}
-      - PUID=${PUID}
-      - PGID=${PGID}
+      TZ: "${TIMEZONE}"
+      PUID: "${PUID}"
+      PGID: "${PGID}"
     volumes:
       - ${VOLUMES_BASEDIR}/kavita/config:/config
       - ${VOLUMES_ASSETS}/Books:/data

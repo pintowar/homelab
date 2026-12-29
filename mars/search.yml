@@ -13,11 +13,11 @@ services:
       - ${VOLUMES_BASEDIR}/searxng:/etc/searxng:rw
       - searxng-core-data:/var/cache/searxng/
     environment:
-      - FORCE_OWNERSHIP=false
-      - SEARXNG_SECRET=${SEARXNG_SECRET}
-      - SEARXNG_BASE_URL=https://${SEARXNG_HOSTNAME}/
-      - UWSGI_WORKERS=${SEARXNG_UWSGI_WORKERS:-2}
-      - UWSGI_THREADS=${SEARXNG_UWSGI_THREADS:-2}
+      FORCE_OWNERSHIP: "false"
+      SEARXNG_SECRET: "${SEARXNG_SECRET}"
+      SEARXNG_BASE_URL: "https://${SEARXNG_HOSTNAME}/"
+      UWSGI_WORKERS: "${SEARXNG_UWSGI_WORKERS:-2}"
+      UWSGI_THREADS: "${SEARXNG_UWSGI_THREADS:-2}"
     networks:
       - proxy_mars_network
       - searxng_internal

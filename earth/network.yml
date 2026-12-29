@@ -8,8 +8,8 @@ services:
     privileged: true
     restart: unless-stopped
     environment:
-      SCANOPY_LOG_LEVEL: ${SCANOPY_LOG_LEVEL:-info}
-      SCANOPY_SERVER_URL: http://172.31.0.10:${SCANOPY_PORT:-60072}
+      SCANOPY_LOG_LEVEL: "${SCANOPY_LOG_LEVEL:-info}"
+      SCANOPY_SERVER_URL: "http://172.31.0.10:${SCANOPY_PORT:-60072}"
     volumes:
       - ${VOLUMES_BASEDIR}/scanopy/daemon:/root/.config/scanopy/daemon
       - /var/run/docker.sock:/var/run/docker.sock:ro
@@ -25,9 +25,9 @@ services:
     container_name: scanopy-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: scanopy
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: "scanopy"
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
     volumes:
       - ${VOLUMES_BASEDIR}/scanopy/postgres:/var/lib/postgresql/data
     healthcheck:
@@ -46,12 +46,12 @@ services:
     # ports:
     #   - "127.0.0.1:${SCANOPY_PORT:-60072}:60072"
     environment:
-      SCANOPY_LOG_LEVEL: ${SCANOPY_LOG_LEVEL:-info}
-      SCANOPY_DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@scanopy-postgres:5432/scanopy
-      SCANOPY_WEB_EXTERNAL_PATH: /app/static
-      SCANOPY_PUBLIC_URL: ${SCANOPY_PUBLIC_URL}
-      SCANOPY_USE_SECURE_SESSION_COOKIES: ${SCANOPY_USE_SECURE_SESSION_COOKIES}
-      SCANOPY_INTEGRATED_DAEMON_URL: http://172.31.0.1:60073
+      SCANOPY_LOG_LEVEL: "${SCANOPY_LOG_LEVEL:-info}"
+      SCANOPY_DATABASE_URL: "postgresql://postgres:${POSTGRES_PASSWORD}@scanopy-postgres:5432/scanopy"
+      SCANOPY_WEB_EXTERNAL_PATH: "/app/static"
+      SCANOPY_PUBLIC_URL: "${SCANOPY_PUBLIC_URL}"
+      SCANOPY_USE_SECURE_SESSION_COOKIES: "${SCANOPY_USE_SECURE_SESSION_COOKIES}"
+      SCANOPY_INTEGRATED_DAEMON_URL: "http://172.31.0.1:60073"
     volumes:
       - ${VOLUMES_BASEDIR:-/media/apps}/scanopy/server:/data
       - ${VOLUMES_BASEDIR:-/media/apps}/scanopy/daemon-bundle:/app/daemon-bundle:ro

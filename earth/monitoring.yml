@@ -6,7 +6,7 @@ services:
     container_name: beszel
     restart: unless-stopped
     environment:
-      - APP_URL=${HUB_URL}
+      APP_URL: "${HUB_URL}"
     volumes:
       - beszel-data:/beszel_data
     networks:
@@ -31,10 +31,10 @@ services:
       - beszel-socket:/beszel_socket
       - /var/run/docker.sock:/var/run/docker.sock:ro
     environment:
-      LISTEN: 45876
-      HUB_URL: ${HUB_URL}
-      TOKEN: ${TOKEN}
-      KEY: ${KEY}
+      LISTEN: "45876"
+      HUB_URL: "${HUB_URL}"
+      TOKEN: "${TOKEN}"
+      KEY: "${KEY}"
     healthcheck:
       test: ["CMD", "/agent", "health"]
       interval: 120s

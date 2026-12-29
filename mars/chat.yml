@@ -6,10 +6,10 @@ services:
     container_name: open-webui
     restart: unless-stopped
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
-      - WEBUI_AUTH=False
-      - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY}
+      PUID: "${PUID}"
+      PGID: "${PGID}"
+      WEBUI_AUTH: "False"
+      WEBUI_SECRET_KEY: "${WEBUI_SECRET_KEY}"
     volumes:
       - ${VOLUMES_BASEDIR}/open_webui/data:/app/backend/data
       - ${VOLUMES_BASEDIR}/open_webui/cache:/root/.cache

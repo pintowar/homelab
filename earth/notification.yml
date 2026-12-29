@@ -12,10 +12,10 @@ services:
     cap_drop:
       - ALL
     environment:
-      APPRISE_STATEFUL_MODE: simple
+      APPRISE_STATEFUL_MODE: "simple"
       APPRISE_WORKER_COUNT: "1"
       APPRISE_ADMIN: "y"
-      TZ: ${TIMEZONE}
+      TZ: "${TIMEZONE}"
     volumes:
       - ${VOLUMES_BASEDIR}/apprise/config:/config
       - ${VOLUMES_BASEDIR}/apprise/plugin:/plugin

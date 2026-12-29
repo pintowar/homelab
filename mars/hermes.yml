@@ -20,13 +20,13 @@ services:
       - hermes-agent-data:/opt/data
     environment:
       # Maps files created inside the container to your local user UID/GID
-      - HERMES_UID=10000
-      - HERMES_GID=10000
+      HERMES_UID: "10000"
+      HERMES_GID: "10000"
 
-      - HERMES_HOME=/home/hermes/.hermes
-      - API_SERVER_ENABLED=true
-      - API_SERVER_HOST=0.0.0.0
-      - API_SERVER_KEY=${API_SERVER_KEY}
+      HERMES_HOME: "/home/hermes/.hermes"
+      API_SERVER_ENABLED: "true"
+      API_SERVER_HOST: "0.0.0.0"
+      API_SERVER_KEY: "${API_SERVER_KEY}"
     healthcheck:
       test: ["CMD", "hermes", "status"]
       interval: 60s
@@ -47,9 +47,9 @@ services:
     # security_opt:
     #   - label=disable
     environment:
-      - CAMOFOX_HOST=0.0.0.0
-      - CAMOFOX_PORT=9377
-      - CAMOFOX_API_KEY=${CAMOFOX_API_KEY}
+      CAMOFOX_HOST: "0.0.0.0"
+      CAMOFOX_PORT: "9377"
+      CAMOFOX_API_KEY: "${CAMOFOX_API_KEY}"
     volumes:
       # Persistent storage for browser profiles & sessions
       - camofox-data:/home/node/.camofox

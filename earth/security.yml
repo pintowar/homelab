@@ -6,13 +6,13 @@ services:
     container_name: vaultwarden
     restart: unless-stopped
     environment:
-      - TZ=${TIMEZONE}
-      - PUID=${PUID}
-      - PGID=${PGID}
-      - ADMIN_TOKEN=${VAULTWARDEN_TOKEN}
-      - WEBSOCKET_ENABLED=true  # Enable WebSocket for live sync
-      - SIGNUPS_ALLOWED=false    # Change to false after you create your account
-      - DOMAIN=${VAULTWARDEN_DOMAIN}
+      TZ: "${TIMEZONE}"
+      PUID: "${PUID}"
+      PGID: "${PGID}"
+      ADMIN_TOKEN: "${VAULTWARDEN_TOKEN}"
+      WEBSOCKET_ENABLED: "true" # Enable WebSocket for live sync
+      SIGNUPS_ALLOWED: "false" # Change to false after you create your account
+      DOMAIN: "${VAULTWARDEN_DOMAIN}"
     volumes:
       - ${VOLUMES_BASEDIR}/vaultwarden:/data/
     healthcheck:

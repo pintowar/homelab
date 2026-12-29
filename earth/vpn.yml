@@ -13,18 +13,18 @@ services:
     devices:
       - /dev/net/tun:/dev/net/tun
     environment:
-      - VPN_SERVICE_PROVIDER=nordvpn
-      - VPN_TYPE=wireguard
-      - WIREGUARD_PRIVATE_KEY=${WIREGUARD_PK} # <--- Paste key from Step 1
-      - WIREGUARD_ADDRESSES=${WIREGUARD_ADDRESSES} # <--- Required for NordVPN
-      - SERVER_COUNTRIES=${TUN_COUNTRIES} # Optional: Pick your country
-      - TZ=${TIMEZONE}
-      - WIREGUARD_MTU=1360
-      - DNS_SERVER=on
-      - HTTP_CONTROL_SERVER_ADDRESS=:8000
-      - HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE='{"auth":"none"}'
+      VPN_SERVICE_PROVIDER: "nordvpn"
+      VPN_TYPE: "wireguard"
+      WIREGUARD_PRIVATE_KEY: "${WIREGUARD_PK}" # <--- Paste key from Step 1
+      WIREGUARD_ADDRESSES: "${WIREGUARD_ADDRESSES}" # <--- Required for NordVPN
+      SERVER_COUNTRIES: "${TUN_COUNTRIES}" # Optional: Pick your country
+      TZ: "${TIMEZONE}"
+      WIREGUARD_MTU: "1360"
+      DNS_SERVER: "on"
+      HTTP_CONTROL_SERVER_ADDRESS: ":8000"
+      HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE: "'{\"auth\":\"none\"}'"
       # - HTTPPROXY=on
-      - SOCKS5_ENABLED=on
+      SOCKS5_ENABLED: "on"
       # - SOCKS5_LISTENING_ADDRESS=:1080       # Default :1080 (optional)
       # - SOCKS5_USER=${PROXY_USER}            # Optional
       # - SOCKS5_PASSWORD=${PROXY_PASSWORD}    # Optional
@@ -42,7 +42,7 @@ services:
     container_name: gluetun-webui
     restart: unless-stopped
     environment:
-      - GLUETUN_CONTROL_URL=http://gluetun:8000
+      GLUETUN_CONTROL_URL: "http://gluetun:8000"
       # Uncomment if Gluetun auth is enabled:
       #- GLUETUN_API_KEY=yourtoken
       #- GLUETUN_USER=username
@@ -68,10 +68,10 @@ services:
     container_name: qbittorrent
     restart: unless-stopped
     environment:
-      - TZ=${TIMEZONE}
-      - WEBUI_PORT=8080
-      - PUID=${PUID}
-      - PGID=${PGID}
+      TZ: "${TIMEZONE}"
+      WEBUI_PORT: "8080"
+      PUID: "${PUID}"
+      PGID: "${PGID}"
     volumes:
       - ${VOLUMES_BASEDIR}/qbittorrent/config:/config
       - ${VOLUMES_ASSETS}/Downloads/torrents:/downloads
@@ -93,9 +93,9 @@ services:
     container_name: prowlarr
     restart: unless-stopped
     environment:
-      - TZ=${TIMEZONE}
-      - PUID=${PUID}
-      - PGID=${PGID}
+      TZ: "${TIMEZONE}"
+      PUID: "${PUID}"
+      PGID: "${PGID}"
     volumes:
       - ${VOLUMES_BASEDIR}/prowlarr/config:/config
     network_mode: "service:gluetun"

@@ -7,16 +7,16 @@ services:
     restart: unless-stopped
     environment:
       # Run the server on port 3000 inside the container
-      - CRW_SERVER__PORT=3000
+      CRW_SERVER__PORT: "3000"
       # Select the renderer mode: 
       # "auto" (HTTP first, auto-detect SPAs, fall back to CDP) 
       # or "lightpanda" (force Lightpanda for all JS execution)
-      - CRW_RENDERER__MODE=auto
+      CRW_RENDERER__MODE: "auto"
       # Points the fastCRW engine to the Lightpanda CDP endpoint over the local Docker network
-      - CRW_RENDERER__LIGHTPANDA__WS_URL=ws://lightpanda:9222
-      - CRW_SEARCH__SEARXNG_URL=http://searxng:8080
+      CRW_RENDERER__LIGHTPANDA__WS_URL: "ws://lightpanda:9222"
+      CRW_SEARCH__SEARXNG_URL: "http://searxng:8080"
       # (Optional) Restrict API access to authorized keys. Leave empty to allow unauthenticated access.
-      - CRW_AUTH__API_KEYS=${CRW_AUTH__API_KEYS} # ["your-custom-api-key"]
+      CRW_AUTH__API_KEYS: "${CRW_AUTH__API_KEYS}" # ["your-custom-api-key"]
       # (Optional) Configure an LLM API key for structured schemas /v1/extract
       # - CRW_EXTRACTION__LLM__API_KEY=sk-proj-...
     depends_on:
@@ -51,7 +51,7 @@ services:
     # fastCRW from falling back to plain HTTP permanently.
     restart: unless-stopped
     environment:
-      - LIGHTPANDA_DISABLE_TELEMETRY=true # Disables third-party usage data collection
+      LIGHTPANDA_DISABLE_TELEMETRY: "true" # Disables third-party usage data collection
     mem_limit: 1g
     healthcheck:
       test: ["CMD", "timeout", "3", "bash", "-c", "</dev/tcp/127.0.0.1/9222"]

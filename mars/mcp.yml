@@ -9,16 +9,16 @@ services:
       - ${VOLUMES_BASEDIR}/mcphub/config/mcp_settings.json:/app/mcp_settings.json
       - ${VOLUMES_BASEDIR}/mcphub/mcp_config:/config
     environment:
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
-      PORT: 3000
-      INIT_TIMEOUT: 300000
-      SMART_ROUTING_ENABLED: true
-      SMART_ROUTING_EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER}
-      OPENAI_API_BASE_URL: ${OPENAI_API_BASE_URL}
-      OPENAI_API_KEY: ${OPENAI_API_KEY}
-      EMBEDDING_MODEL: ${EMBEDDING_MODEL}
-      EMBEDDING_MAX_TOKENS: 256
-      DB_URL: postgresql://mcphub:mcphub_password@pgvector:5432/mcphub
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD}"
+      PORT: "3000"
+      INIT_TIMEOUT: "300000"
+      SMART_ROUTING_ENABLED: "true"
+      SMART_ROUTING_EMBEDDING_PROVIDER: "${EMBEDDING_PROVIDER}"
+      OPENAI_API_BASE_URL: "${OPENAI_API_BASE_URL}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY}"
+      EMBEDDING_MODEL: "${EMBEDDING_MODEL}"
+      EMBEDDING_MAX_TOKENS: "256"
+      DB_URL: "postgresql://mcphub:mcphub_password@pgvector:5432/mcphub"
     depends_on:
       pgvector:
         condition: service_healthy
@@ -38,9 +38,9 @@ services:
     restart: unless-stopped
     userns_mode: 'keep-id:uid=10000,gid=10000'
     environment:
-      POSTGRES_DB: mcphub
-      POSTGRES_USER: mcphub
-      POSTGRES_PASSWORD: mcphub_password
+      POSTGRES_DB: "mcphub"
+      POSTGRES_USER: "mcphub"
+      POSTGRES_PASSWORD: "mcphub_password"
     volumes:
       - ${VOLUMES_BASEDIR}/mcphub/data:/var/lib/postgresql/data
     shm_size: 128mb
@@ -81,10 +81,10 @@ services:
     container_name: mcp-dockhand
     restart: unless-stopped
     environment:
-      - DOCKHAND_URL=${DOCKHAND_URL}
-      - DOCKHAND_USERNAME=${DOCKHAND_USERNAME}
-      - DOCKHAND_PASSWORD=${DOCKHAND_PASSWORD}
-      - LOG_LEVEL=debug
+      DOCKHAND_URL: "${DOCKHAND_URL}"
+      DOCKHAND_USERNAME: "${DOCKHAND_USERNAME}"
+      DOCKHAND_PASSWORD: "${DOCKHAND_PASSWORD}"
+      LOG_LEVEL: "debug"
     networks:
       - proxy_mars_network
     healthcheck:
