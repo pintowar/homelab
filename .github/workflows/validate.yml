@@ -1,0 +1,35 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Check healthchecks
+        run: python3 scripts/check_healthchecks.py
+
+      - name: Check naming and env conventions
+        run: python3 scripts/check_conventions.py
+
+      - name: Validate compose files with docker compose config
+        run: |
+          cp .env.sample .env
+          for f in earth/*.yml mars/*.yml; do
+            case "$f" in
+              *hwaccel*) continue ;;
+            esac
+            echo "Validating $f"
+            docker compose -f "$f" --env-file "$PWD/.env" config --quiet
+          done
